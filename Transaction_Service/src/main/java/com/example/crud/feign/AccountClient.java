@@ -6,19 +6,18 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-
+import com.example.crud.dto.BalanceUpdateDTO;
 import com.example.crud.dto.Account;
 
 
 
-
-@FeignClient(name = "account-service", url = "http://localhost:2222")
+@FeignClient(name = "account-service", url = "http://localhost:8081/api/accounts")
 public interface AccountClient {
 	
-	@PutMapping("/api/accounts/{accountNumber}/balance")
-	public String updateBalance(@PathVariable String accountNumber,@RequestBody Double amount);
-	@GetMapping("/api/accounts/{accountNumber}")
-	 public Account  getAccount(@PathVariable String accountNumber) ;
+	@PutMapping("/{accountNumber}/balance")
+	public void updateBalance(@PathVariable("accountNumber") String accountNumber,@RequestBody BalanceUpdateDTO account);
+	@GetMapping("/{accountNumber}")
+	 public Account  getAccount(@PathVariable("accountNumber") String accountNumber) ;
 	
 	
 }

@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.crud.dto.BalanceUpdateDTO;
 import com.example.crud.model.Account;
 import com.example.crud.service.Myservice;
 
@@ -31,8 +32,8 @@ public class Mycontrol {
 
     @PutMapping("/{accountNumber}/balance")
     public ResponseEntity<Account> updateBalance(@PathVariable String accountNumber,
-                                                 @RequestBody Double amount) {
-        return ResponseEntity.ok(service.updateBalance(accountNumber, amount));
+                                                 @RequestBody BalanceUpdateDTO  account) {
+        return ResponseEntity.ok(service.updateBalance(accountNumber, account.getBalance()));
     }
 
     @PutMapping("/{accountNumber}/status")

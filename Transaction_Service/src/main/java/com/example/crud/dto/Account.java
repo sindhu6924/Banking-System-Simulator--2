@@ -12,5 +12,6 @@ public class Account {
     private String holderName;
     private Double balance;
     private String status;
+    private String email;
 
 }

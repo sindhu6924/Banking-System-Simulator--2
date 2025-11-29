@@ -55,6 +55,7 @@ public class Myservice {
         	logger.error("Insufficient balance for account: {}", accountNumber);
         	throw new InsufficientBalance("Balance cannot be negative");
         }
+        
         account.setBalance(updatedBalance);
         logger.info("Balance updated successfully: {}", updatedBalance);
         return repo.save(account);

@@ -13,12 +13,12 @@ import lombok.Setter;
 @Document(collection = "transactions")
 public class Transaction {
 	@Id
-    private String id; // MongoDB ObjectId
+    private String id; 
     private String transactionId; 
-    private String type; // DEPOSIT, WITHDRAW, TRANSFER
+    private String type; 
     private Double amount;
     private Date timestamp;
-    private String status; // SUCCESS, FAILED
+    private String status; 
     private String sourceAccount;
     private String destinationAccount;
 
